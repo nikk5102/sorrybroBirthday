@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I'm so sorry, bro 🥺</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff8fb1;
+    --peach: #ffd8c2;
+    --cream: #fff6ef;
+    --berry: #d6336c;
+    --ink: #4a2c3a;
+    --sun: #ffd166;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Baloo 2", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #ffe3ec 0%, #fff0e6 50%, #ffe3ec 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+  }
+  #floaters { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .floater {
+    position: absolute; bottom: -40px; font-size: 24px; opacity: .7;
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+  }
+
+  main { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; padding: 24px 18px 90px; }
+
+  /* hero */
+  .hero { text-align: center; padding: 36px 0 12px; }
+  .sticker { display: inline-block; position: relative; width: 150px; height: 150px; }
+  .face {
+    width: 150px; height: 150px; border-radius: 50%;
+    background: var(--sun); position: relative;
+    box-shadow: 0 8px 0 #f2b84b, 0 18px 30px rgba(214,51,108,.25);
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  .eye {
+    position: absolute; top: 56px; width: 22px; height: 30px; background: var(--ink);
+    border-radius: 50%; animation: blink 4s infinite;
+  }
+  .eye::after { content: ""; position: absolute; top: 5px; left: 5px; width: 8px; height: 8px; background: #fff; border-radius: 50%; }
+  .eye.l { left: 38px; } .eye.r { right: 38px; }
+  .cheek { position: absolute; top: 88px; width: 24px; height: 14px; background: #ff9aa2; border-radius: 50%; opacity: .8; }
+  .cheek.l { left: 20px; } .cheek.r { right: 20px; }
+  .mouth {
+    position: absolute; left: 50%; top: 100px; width: 28px; height: 14px; margin-left: -14px;
+    border: 4px solid var(--ink); border-bottom: none; border-radius: 28px 28px 0 0;
+  }
+  .tear {
+    position: absolute; top: 88px; width: 10px; height: 16px; background: #7fd1ff;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: tear 2s infinite;
+  }
+  .tear.l { left: 44px; } .tear.r { right: 44px; animation-delay: 1s; }
+  .hat {
+    position: absolute; top: -34px; left: 50%; margin-left: -28px; width: 0; height: 0;
+    border-left: 28px solid transparent; border-right: 28px solid transparent; border-bottom: 56px solid var(--berry);
+    transform: rotate(14deg); filter: drop-shadow(0 4px 0 rgba(0,0,0,.08));
+  }
+  .hat::after { content: ""; position: absolute; top: -8px; left: -8px; width: 16px; height: 16px; background: #fff; border-radius: 50%; }
+  @keyframes bob { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+  @keyframes blink { 0%,92%,100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes tear { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(40px); opacity: 0; } }
+
+  .orbit { position: absolute; font-size: 34px; animation: wobble 3s ease-in-out infinite; }
+  .o1 { top: -10px; left: -50px; }
+  .o2 { top: 10px; right: -56px; animation-delay: .6s; }
+  .o3 { bottom: -8px; left: -40px; animation-delay: 1.2s; }
+  .o4 { bottom: 0; right: -44px; animation-delay: 1.8s; }
+  @keyframes wobble { 0%,100% { transform: rotate(-12deg) scale(1); } 50% { transform: rotate(12deg) scale(1.15); } }
+
+  h1 { font-family: "Pacifico", cursive; font-weight: 400; font-size: 2.3rem; color: var(--berry); margin-top: 26px; line-height: 1.25; }
+  .sub { margin-top: 6px; font-size: 1.05rem; opacity: .8; }
+
+  /* message cards */
+  .card {
+    background: rgba(255,255,255,.88);
+    border: 3px solid var(--pink);
+    border-radius: 26px;
+    padding: 20px 22px;
+    margin: 22px 0;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    box-shadow: 0 6px 0 var(--pink);
+    opacity: 0; transform: translateY(24px) scale(.97);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2,1.4,.4,1);
+  }
+  .card.show { opacity: 1; transform: none; }
+  .card:nth-of-type(even) { border-color: #ffb88c; box-shadow: 0 6px 0 #ffb88c; }
+  .sx { display: block; text-align: right; font-size: 2rem; margin-top: 6px; animation: wobble 2.6s ease-in-out infinite; }
+
+  .bday {
+    text-align: center; font-family: "Pacifico", cursive; color: var(--berry);
+    font-size: 1.9rem; line-height: 1.4; background: #fff; border-color: var(--sun); box-shadow: 0 6px 0 var(--sun);
+  }
+
+  /* ask */
+  .ask { text-align: center; margin-top: 40px; min-height: 280px; position: relative; }
+  .ask h2 { font-family: "Pacifico", cursive; font-weight: 400; font-size: 2rem; color: var(--berry); margin-bottom: 20px; }
+  .btns { position: relative; display: flex; justify-content: center; gap: 18px; align-items: center; min-height: 80px; }
+  button {
+    font-family: inherit; font-weight: 700; font-size: 1.15rem; border: none; cursor: pointer;
+    padding: 14px 30px; border-radius: 999px;
+  }
+  #yes {
+    background: var(--berry); color: #fff; box-shadow: 0 6px 0 #9c2250;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  #yes:active { transform: translateY(4px); box-shadow: 0 2px 0 #9c2250; }
+  #no { background: #e9dfe3; color: #8d7b83; box-shadow: 0 6px 0 #c9bcc2; transition: transform .15s; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+  .tease { margin-top: 18px; min-height: 1.6em; font-size: .98rem; opacity: .75; }
+
+  /* celebration */
+  #win {
+    position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 24px;
+    background: radial-gradient(circle at 50% 40%, #fff6ef, #ffc2d6);
+  }
+  #win.on { display: flex; }
+  #win h2 { font-family: "Pacifico", cursive; font-weight: 400; color: var(--berry); font-size: 2.2rem; margin: 18px 0 8px; }
+  #win p { font-size: 1.15rem; max-width: 420px; }
+  .big { font-size: 90px; animation: bob 1.6s ease-in-out infinite; }
+  .confetti { position: fixed; top: -20px; font-size: 26px; z-index: 11; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .card { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div id="floaters"></div>
+
+<main>
+  <section class="hero">
+    <div class="sticker">
+      <div class="face">
+        <div class="hat"></div>
+        <div class="eye l"></div><div class="eye r"></div>
+        <div class="cheek l"></div><div class="cheek r"></div>
+        <div class="tear l"></div><div class="tear r"></div>
+        <div class="mouth"></div>
+      </div>
+      <span class="orbit o1">🎂</span>
+      <span class="orbit o2">🎈</span>
+      <span class="orbit o3">🥺</span>
+      <span class="orbit o4">💌</span>
+    </div>
+    <h1>Brooooo, I'm so sorry</h1>
+    <p class="sub">Scroll down. There's a lot I need to say 💌</p>
+  </section>
+
+  <div class="card">Brooooo, I am genuinely, genuinely so sorry. 😭❤️ I know I wanted to wish you exactly at 12:00, and trust me, I was actually so excited for your birthday. Even the day before yesterday, I was telling myself, “Ohh, tomorrow night is going to be special, it's his birthday!” I don't know how I managed to forget that today was the actual day. I swear, I feel so stupid and guilty right now.</div>
+
+  <div class="card">I was stuck up with something, but I am not giving you that as an excuse because I know I should have remembered. I really, really wanted to be one of the first people to wish you, and somehow I messed it up. I am so sorry, bro. Please pick up my call, kuchu puchu. I just want to talk to you and apologise properly. 😭<span class="sx">🥺</span></div>
+
+  <div class="card">You know what, I genuinely consider you a really good friend, and I don't think I tell you enough how much I appreciate you. You have always been there whenever I needed someone, you've shown up for me in ways I genuinely value, and I am really grateful to have you in my life.</div>
+
+  <div class="card">Your friendship means a lot to me, and the last thing I would ever want is for you to feel that I don't care about you or that your special day doesn't matter to me. Because it does, SO MUCH! You know I am a stupid kid sometimes, I forget things, I get caught up in my own little world, but that doesn't mean I take people or their special moments for granted.<span class="sx">🧸</span></div>
+
+  <div class="card">And I swear this is the first time I've made such a huge mistake, especially when I was so excited about your birthday myself. I am honestly feeling so bad that I can't even explain it properly. Please don't stay angry with me. I know a sorry doesn't magically fix it, but I really hope you can forgive me. I promise I never intended to make you feel any less special.</div>
+
+  <div class="card bday">HAPPY BIRTHDAYYYYY, BROOOO! ❤️🥹<br>🎂🎉🎈</div>
+
+  <div class="card">I hope this year brings you everything you've been wishing for, all the happiness, success, peace and love you deserve. Keep smiling, keep growing and keep being the person you are. I am really lucky to have you as a friend. Once again, I AM SO SO SORRY. Please pick up my call, kuchu puchu. I really mean it. Love you, idiot. ❤️</div>
+
+  <section class="ask card" id="askCard">
+    <h2>Will you forgive me? 🥹</h2>
+    <div class="btns" id="btns">
+      <button id="yes">Yes 💖</button>
+      <button id="no">No 😢</button>
+    </div>
+    <p class="tease" id="tease"></p>
+  </section>
+</main>
+
+<div id="win">
+  <div class="big">🥳</div>
+  <h2>Yayyyy! You forgave me!</h2>
+  <p>I knew you would, you're the best. Now please pick up my call, kuchu puchu 📞💖</p>
+  <p style="margin-top:14px">Happy birthday idiot. ❤️</p>
+</div>
+
+<script>
+  // floating background emojis
+  const bg = document.getElementById('floaters');
+  const icons = ['💖','🎈','✨','🎂','🌸','🧸'];
+  for (let i = 0; i < 16; i++) {
+    const f = document.createElement('span');
+    f.className = 'floater';
+    f.textContent = icons[i % icons.length];
+    f.style.left = Math.random() * 100 + '%';
+    f.style.fontSize = (18 + Math.random() * 22) + 'px';
+    f.style.animationDuration = (9 + Math.random() * 10) + 's';
+    f.style.animationDelay = (-Math.random() * 14) + 's';
+    bg.appendChild(f);
+  }
+
+  // reveal cards on scroll
+  const cards = document.querySelectorAll('.card');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  }), { threshold: 0.2 });
+  cards.forEach(c => io.observe(c));
+
+  // the "No" button can't be caught
+  const no = document.getElementById('no');
+  const yes = document.getElementById('yes');
+  const tease = document.getElementById('tease');
+  const lines = [
+    "Nice try 😏", "Too slow!", "Nope, can't click that 🙈", "Bro, just press Yes 😭",
+    "The No button is shy today", "Not happening 💨", "Please? 🥺", "Yes is right there!"
+  ];
+  let n = 0, scale = 1;
+  function dodge(e) {
+    if (e) e.preventDefault();
+    const pad = 12;
+    const w = no.offsetWidth, h = no.offsetHeight;
+    const x = pad + Math.random() * (window.innerWidth - w - pad * 2);
+    const y = pad + Math.random() * (window.innerHeight - h - pad * 2);
+    no.style.position = 'fixed';
+    no.style.left = x + 'px';
+    no.style.top = y + 'px';
+    no.style.zIndex = 5;
+    tease.textContent = lines[n++ % lines.length];
+    scale = Math.min(scale + 0.12, 1.9);
+    yes.style.fontSize = (1.15 * scale) + 'rem';
+  }
+  ['mouseenter', 'touchstart', 'pointerdown', 'focus'].forEach(ev => no.addEventListener(ev, dodge, { passive: false }));
+  no.addEventListener('click', e => e.preventDefault());
+
+  // yes!
+  yes.addEventListener('click', () => {
+    document.getElementById('win').classList.add('on');
+    const bits = ['🎉','💖','🎈','✨','🎂','🥳','🌸'];
+    for (let i = 0; i < 70; i++) {
+      const c = document.createElement('span');
+      c.className = 'confetti';
+      c.textContent = bits[i % bits.length];
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.animationDuration = (2.5 + Math.random() * 3) + 's';
+      c.style.animationDelay = (Math.random() * 1.5) + 's';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 8000);
+    }
+  });
+</script>
+</body>
+</html>
